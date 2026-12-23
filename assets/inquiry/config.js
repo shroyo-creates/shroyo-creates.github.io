@@ -6,6 +6,6 @@
 // supabase-setup.sql decide what they can do.
 // NEVER put the secret / service_role key here: it bypasses every rule.
 window.INQUIRY_CONFIG = {
-  supabaseUrl: "",   // e.g. "https://abcdefghijkl.supabase.co"
-  supabaseKey: "",   // e.g. "sb_publishable_..."
+  supabaseUrl: "https://jqspfszdhideqyenjhzp.supabase.co",
+  supabaseKey: "sb_publishable_IVE_qwCfNtia_ng8FW_t9Q_YnII4mpc",
 };

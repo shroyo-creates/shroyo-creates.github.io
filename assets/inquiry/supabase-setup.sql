@@ -10,6 +10,12 @@ create table if not exists public.messages (
   message     text not null check (char_length(message) between 1 and 5000)
 );
 
+-- Table-level permissions. Newer Supabase projects give website visitors no access to new
+-- tables by default. Visitors (anon) may only INSERT; the logged-in account may also read and
+-- delete. Row Level Security below then narrows reading and deleting to Shreya's account only.
+grant insert on public.messages to anon, authenticated;
+grant select, delete on public.messages to authenticated;
+
 -- Row Level Security: with it on, nobody can do anything unless a policy below allows it.
 alter table public.messages enable row level security;
 
