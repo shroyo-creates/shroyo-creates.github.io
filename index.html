@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#171a24">
   <meta
     name="description"
-    content="Shreya Pandey: computer science student building security tools for the web and for AI. Browse my projects on an interactive 3D bookshelf."
+    content="Shreya Pandey: B.Tech CSE (Cyber Security and Forensics) student at MIT World Peace University, building security tools for the web and for AI. Browse my projects on an interactive 3D bookshelf."
   >
   <title>Shreya Pandey — Security &amp; Software Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1593,6 +1593,28 @@
 
 
     /* ===== Portfolio additions ===== */
+    .editorial-home { display: grid; gap: 12px; justify-items: start; }
+    .home-link { color: inherit; text-decoration: none; pointer-events: auto; }
+    .home-link:focus-visible { outline: 1px solid currentColor; outline-offset: 6px; }
+    .home-button {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px 8px 10px;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      background: transparent;
+      color: inherit;
+      font: 500 11px/1 Inter, "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: opacity 0.2s;
+    }
+    .home-button svg { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    .home-button:hover { opacity: 0.7; }
+    .experience.mode-detail .home-button { display: inline-flex; }
     .contact-pill {
       position: relative;
       width: 170px;
@@ -1753,9 +1775,15 @@
     </div>
 
     <header class="editorial-header" aria-label="Collection">
-      <div class="editorial-identity">
-        <strong>Shreya Pandey</strong>
-        <span>Security &amp; software portfolio</span>
+      <div class="editorial-home">
+        <a class="editorial-identity home-link" id="home-link" href="./" aria-label="Shreya Pandey, home">
+          <strong>Shreya Pandey</strong>
+          <span>Security &amp; software portfolio</span>
+        </a>
+        <button class="home-button" id="home-button" type="button">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m10.5 3.5-4.5 4.5 4.5 4.5"></path></svg>
+          Home
+        </button>
       </div>
       <div class="editorial-index">
         <div class="contact-pill">
@@ -2053,14 +2081,15 @@
         title: "About Me",
         roman: "I",
         discipline: "Shreya Pandey",
-        note: "Third-year CS student building security tools for the web and for AI.",
-        deck: "I'm a third-year computer science student who builds security tools: a web application firewall, a credential-stuffing detector, and a runtime gate that protects AI agents from poisoned documents. I'm looking for internships in security or software engineering.",
-        binding: "Computer science · 3rd year",
-        format: "Web & AI security",
+        note: "Cyber security student at MIT World Peace University, building security tools for the web and AI.",
+        deck: "I'm a third-year B.Tech CSE (Cyber Security and Forensics) student at MIT World Peace University. I build security tools: a web application firewall, a credential-stuffing detector, and a runtime gate that protects AI agents from poisoned documents. I'm looking for internships in security or software engineering.",
+        binding: "B.Tech CSE (Cyber Security & Forensics) · 3rd year",
+        format: "MIT World Peace University",
         theme: "Python · C++ · Java · SQL",
         motif: "Security / SWE internships",
-        metaLabels: ["Studying", "Focus", "Languages", "Looking for"],
+        metaLabels: ["Studying", "College", "Languages", "Looking for"],
         link: ["GitHub profile", "https://github.com/shroyo-creates"],
+        sections: [["Who I am", "I'm Shreya Pandey, a third-year B.Tech CSE (Cyber Security and Forensics) student at MIT World Peace University. I'm most interested in keeping web apps and AI systems safe from attacks."], ["What I build", "Security tools: a web application firewall, a credential-stuffing detector, a security gate that protects AI agents from poisoned documents, and an encrypted file vault in C++."], ["Hackathons", "I build prototypes at hackathons. At Smart India Hackathon 2025 I worked on criminal network analysis, and I presented the architecture of a RAG security gate at a Prototype Expo Track."], ["What's next", "I'm looking for internships in security or software engineering. Press the CONTACT button at the top right to send me a message."]],
         motifKey: "brackets",
         paletteLabel: "Ultramarine · bone · copper",
         color: "#182a43",
@@ -2096,6 +2125,7 @@
         motif: "Allow · flag · block",
         metaLabels: ["Stack", "Team", "My role", "Decides"],
         link: ["View on GitHub", "https://github.com/shroyo-creates/CyberSentinel"],
+        sections: [["The problem", "Attackers send malicious requests to web apps. A firewall in front of the app can catch them before they cause damage."], ["What it does", "CyberSentinel inspects every incoming web request and decides whether to allow, flag or block it. A live React dashboard shows traffic and blocked attacks as they happen."], ["My part", "I built the detection engine and the Flask backend core. It makes the allow, flag or block decision and logs each event for the dashboard."], ["Team & tech", "A team of 3. Built with Python, Flask, React and REST APIs."]],
         motifKey: "paths",
         paletteLabel: "Burnt orange · cream · burgundy",
         color: "#c24d24",
@@ -2131,6 +2161,7 @@
         motif: "Credential stuffing",
         metaLabels: ["Stack", "Context", "My role", "Detects"],
         link: ["View on GitHub", "https://github.com/shroyo-creates/Credential-Stuffing-And-Account-Takeover-Detection-System"],
+        sections: [["The problem", "In credential stuffing, attackers take passwords leaked from one site and try them on many accounts somewhere else."], ["What it does", "The system spots suspicious login behaviour and flags risky accounts. A Flask admin dashboard shows flagged logins and alerts."], ["My part", "I designed the database schema (users, IP logs, login attempts and risk scores) and wrote the SQL queries behind the detection."], ["Team & tech", "A DBMS mini project. Built with Python, Flask, MySQL, SQLAlchemy and Pandas."]],
         motifKey: "caret",
         paletteLabel: "Citron · ink · off-white",
         color: "#afc400",
@@ -2166,6 +2197,7 @@
         motif: "Poisoned data · hidden instructions",
         metaLabels: ["Stack", "Context", "My role", "Blocks"],
         link: ["View on GitHub", "https://github.com/pegasus1196/rag-security-gate"],
+        sections: [["The problem", "RAG agents answer questions by retrieving documents. Attackers can hide instructions inside those documents to take control of the agent."], ["What it does", "The gate checks retrieved content for poisoned data and hidden instructions before it reaches the agent."], ["My part", "I presented the technical architecture in the Prototype Expo Track pitch."], ["Team & tech", "A hackathon prototype built with Python and an LLM / RAG pipeline."]],
         motifKey: "orbits",
         paletteLabel: "Cobalt · sky · silver",
         color: "#1537a1",
@@ -2201,6 +2233,7 @@
         motif: "Graphs & analysis",
         metaLabels: ["Stack", "Context", "Methods", "My role"],
         link: ["View on GitHub", "https://github.com/avanisrivastava-lgtm/AI-Powered-Criminal-Network-Analysis-System"],
+        sections: [["The problem", "Crime records are scattered across many cases, which makes it hard to see who is connected to whom."], ["What it does", "It maps records into a graph of people, cases and locations, then uses centrality and community detection to find key people and groups. It outputs suspicion scores and a JSON summary."], ["My part", "I worked on the graph and analysis part. RapidFuzz merges duplicate records and IsolationForest flags unusual patterns."], ["Team & tech", "Smart India Hackathon 2025. Built with Python, NetworkX, Pandas, RapidFuzz and scikit-learn."]],
         motifKey: "modules",
         paletteLabel: "Vermilion · plum · blush",
         color: "#c83222",
@@ -2236,6 +2269,7 @@
         motif: "Auth · vault · logging modules",
         metaLabels: ["Stack", "Encryption", "Passwords", "Design"],
         link: ["View on GitHub", "https://github.com/shroyo-creates/SecureVault"],
+        sections: [["The problem", "Files saved on a computer can be read by anyone who gets access to it."], ["What it does", "SecureVault is a command-line vault that encrypts your files with a password, using AES-256-CBC from OpenSSL."], ["How it's built", "The code is split into separate modules for authentication, the vault and logging. Passwords are hashed with SHA-256."], ["Tech", "Written in C++ with OpenSSL, and versioned with Git."]],
         motifKey: "frames",
         paletteLabel: "Coral · pink · oxblood",
         color: "#da3b2f",
@@ -2271,6 +2305,7 @@
         motif: "Flask · React · REST APIs",
         metaLabels: ["Languages", "Security", "Data", "Web"],
         link: ["GitHub profile", "https://github.com/shroyo-creates"],
+        sections: [["Languages", "Python, C++, Java and SQL."], ["Security", "Web application firewalls, credential-stuffing detection, AES-256 encryption and RAG agent security."], ["Data", "Pandas, NetworkX, scikit-learn and MySQL."], ["Web & tools", "Flask, React, REST APIs, SQLAlchemy, OpenSSL and Git."]],
         motifKey: "compass",
         paletteLabel: "Icy cyan · navy · aluminum",
         color: "#78a7bd",
@@ -3149,109 +3184,81 @@
           ctx.globalAlpha = 0.55;
           ctx.font = '400 22px "Iowan Old Style", Baskerville, Georgia, serif';
           drawWrappedCanvasText(ctx, book.note, 54, 462, 36, 30, 4);
-        } else if (pageIndex === 1 || pageIndex === 3) {
-          const chapterIndex = pageIndex === 1 ? 0 : 1;
-          ctx.font = '500 11px Inter, "Helvetica Neue", Arial, sans-serif';
-          ctx.letterSpacing = "2px";
-          ctx.fillText(`CHAPTER ${pad(chapterIndex + 1)}`, 54, 166);
-          ctx.font = '400 49px "Iowan Old Style", Baskerville, Georgia, serif';
-          ctx.letterSpacing = "0px";
-          drawWrappedCanvasText(ctx, book.chapters[chapterIndex], 52, 244, 18, 54, 3);
-          ctx.globalAlpha = 0.52;
-          ctx.font = '400 20px "Iowan Old Style", Baskerville, Georgia, serif';
-          drawWrappedCanvasText(
-            ctx,
-            chapterIndex === 0 ? book.note : book.deck,
-            54,
-            438,
-            42,
-            28,
-            6
-          );
-        } else if (pageIndex === 2) {
-          ctx.font = '500 11px Inter, "Helvetica Neue", Arial, sans-serif';
-          ctx.letterSpacing = "2px";
-          ctx.fillText("PLATE 01  /  SYSTEM MOTIF", 54, 146);
-          ctx.save();
-          ctx.globalAlpha = 0.58;
-          drawMotif(ctx, { ...book, foil: ink }, logicalWidth, logicalHeight * 0.92);
-          ctx.restore();
-          ctx.globalAlpha = 0.48;
-          ctx.font = '400 17px "Iowan Old Style", Baskerville, Georgia, serif';
-          drawWrappedCanvasText(ctx, book.theme, 54, 650, 44, 24, 3);
-        } else if (pageIndex === 4) {
-          ctx.font = '500 11px Inter, "Helvetica Neue", Arial, sans-serif';
-          ctx.letterSpacing = "2px";
-          ctx.fillText(`NOTES  /  ${book.chapters[1].toUpperCase()}`, 54, 138);
-          ctx.globalAlpha = 0.44;
-          for (let column = 0; column < 2; column += 1) {
-            const left = 54 + column * 214;
-            for (let line = 0; line < 24; line += 1) {
-              const width = line % 7 === 6 ? 72 + random() * 54 : 138 + random() * 44;
-              ctx.fillRect(left, 190 + line * 18, width, 1.25);
-            }
-          }
-          ctx.globalAlpha = 0.78;
-          ctx.strokeRect(54, 654, 404, 54);
-          ctx.font = '500 10px Inter, "Helvetica Neue", Arial, sans-serif';
-          ctx.letterSpacing = "1.4px";
-          ctx.fillText(book.motif.toUpperCase(), 70, 686);
-        } else if (pageIndex === 5) {
-          ctx.font = '500 11px Inter, "Helvetica Neue", Arial, sans-serif';
-          ctx.letterSpacing = "2px";
-          ctx.fillText("CHAPTER 03", 54, 166);
-          ctx.font = '400 49px "Iowan Old Style", Baskerville, Georgia, serif';
-          ctx.letterSpacing = "0px";
-          drawWrappedCanvasText(ctx, book.chapters[2], 52, 244, 18, 54, 3);
-          ctx.globalAlpha = 0.52;
-          ctx.font = '400 20px "Iowan Old Style", Baskerville, Georgia, serif';
-          drawWrappedCanvasText(ctx, book.deck, 54, 438, 42, 28, 6);
-        } else if (pageIndex === 6) {
-          ctx.font = '500 11px Inter, "Helvetica Neue", Arial, sans-serif';
-          ctx.letterSpacing = "2px";
-          ctx.fillText("PLATE 02  /  TECHNICAL SYSTEM", 54, 146);
-          ctx.save();
-          ctx.translate(logicalWidth * 0.5, 380);
-          ctx.globalAlpha = 0.55;
-          for (let ring = 0; ring < 5; ring += 1) {
-            const radius = 38 + ring * 34;
-            ctx.beginPath();
-            ctx.arc(0, 0, radius, 0, Math.PI * 2);
-            ctx.stroke();
-          }
-          for (let spoke = 0; spoke < 8; spoke += 1) {
-            const angle = spoke * Math.PI * 0.25;
-            ctx.beginPath();
-            ctx.moveTo(Math.cos(angle) * 36, Math.sin(angle) * 36);
-            ctx.lineTo(Math.cos(angle) * 176, Math.sin(angle) * 176);
-            ctx.stroke();
-          }
-          ctx.restore();
-          ctx.globalAlpha = 0.48;
-          ctx.font = '400 17px "Iowan Old Style", Baskerville, Georgia, serif';
-          drawWrappedCanvasText(ctx, book.theme, 54, 650, 44, 24, 3);
         } else {
-          ctx.font = '500 11px Inter, "Helvetica Neue", Arial, sans-serif';
-          ctx.letterSpacing = "2px";
-          ctx.fillText("COLOPHON", 54, 164);
-          ctx.font = '400 32px "Iowan Old Style", Baskerville, Georgia, serif';
-          ctx.letterSpacing = "0px";
-          ctx.fillText(book.title, 54, 230);
-          ctx.globalAlpha = 0.58;
-          ctx.font = '400 18px "Iowan Old Style", Baskerville, Georgia, serif';
-          drawWrappedCanvasText(
-            ctx,
-            `${book.binding}. ${book.format}. Part of Shreya Pandey's portfolio.`,
-            54,
-            306,
-            44,
-            28,
-            7
-          );
-          ctx.globalAlpha = 0.74;
-          ctx.font = '500 10px Inter, "Helvetica Neue", Arial, sans-serif';
-          ctx.letterSpacing = "1.8px";
-          ctx.fillText(`VOLUME ${book.roman}  ·  SHREYA PANDEY`, 54, 676);
+          // Portfolio pages: written sections, a summary, links and a closing page
+          const sections = book.sections || [];
+          const kicker = (text) => {
+            ctx.globalAlpha = 0.62;
+            ctx.font = '500 11px Inter, "Helvetica Neue", Arial, sans-serif';
+            ctx.letterSpacing = "2px";
+            ctx.fillText(text, 54, 150);
+            ctx.globalAlpha = 1;
+          };
+          const heading = (text, y = 224) => {
+            ctx.font = '400 40px "Iowan Old Style", Baskerville, Georgia, serif';
+            ctx.letterSpacing = "0px";
+            drawWrappedCanvasText(ctx, text, 52, y, 20, 46, 2);
+          };
+          const body = (text, y) => {
+            ctx.globalAlpha = 0.74;
+            ctx.font = '400 19px "Iowan Old Style", Baskerville, Georgia, serif';
+            ctx.letterSpacing = "0px";
+            drawWrappedCanvasText(ctx, text, 54, y, 42, 29, 12);
+            ctx.globalAlpha = 1;
+          };
+
+          if (pageIndex <= 4 && sections[pageIndex - 1]) {
+            const [title, text] = sections[pageIndex - 1];
+            kicker(`${pad(pageIndex)}  /  ${pad(sections.length)}`);
+            heading(title);
+            body(text, 330);
+          } else if (pageIndex === 5) {
+            kicker("AT A GLANCE");
+            const values = [book.binding, book.format, book.theme, book.motif];
+            (book.metaLabels || []).forEach((label, i) => {
+              const y = 222 + i * 120;
+              ctx.globalAlpha = 0.58;
+              ctx.font = '500 10px Inter, "Helvetica Neue", Arial, sans-serif';
+              ctx.letterSpacing = "1.8px";
+              ctx.fillText(label.toUpperCase(), 54, y);
+              ctx.globalAlpha = 1;
+              ctx.font = '400 22px "Iowan Old Style", Baskerville, Georgia, serif';
+              ctx.letterSpacing = "0px";
+              drawWrappedCanvasText(ctx, values[i] || "", 54, y + 34, 34, 28, 2);
+              if (i < 3) {
+                ctx.globalAlpha = 0.28;
+                ctx.fillRect(54, y + 86, 404, 1);
+                ctx.globalAlpha = 1;
+              }
+            });
+          } else if (pageIndex === 6) {
+            kicker(book.link ? "SEE IT ONLINE" : "FIND OUT MORE");
+            heading(book.link ? book.link[0] : "Ask me about it");
+            if (book.link) {
+              // URLs have no spaces, so break them into lines by hand
+              const url = book.link[1].replace(/^https?:\/\//, "");
+              const lines = [];
+              for (const part of url.split(/(?<=\/)/)) {
+                const last = lines.length - 1;
+                if (last >= 0 && (lines[last] + part).length <= 34) lines[last] += part;
+                else lines.push(...(part.match(/.{1,34}/g) || []));
+              }
+              ctx.globalAlpha = 0.74;
+              ctx.font = '500 14px Inter, "Helvetica Neue", Arial, sans-serif';
+              ctx.letterSpacing = "0.4px";
+              lines.slice(0, 5).forEach((line, i) => ctx.fillText(line, 54, 330 + i * 24));
+              ctx.globalAlpha = 1;
+              body("Use the View on GitHub link beside this book to open it.", 330 + Math.min(lines.length, 5) * 24 + 40);
+            } else {
+              body("Press the CONTACT button at the top right to send me a message.", 330);
+            }
+          } else {
+            const nextBook = BOOKS[(BOOKS.indexOf(book) + 1) % BOOKS.length];
+            kicker("THANKS FOR READING");
+            heading("Next on the shelf");
+            body(`${nextBook.title}: ${nextBook.note}`, 330);
+            body("Close this book with Home, then use the arrows to keep browsing.", 520);
+          }
         }
 
         ctx.globalAlpha = 0.62;
@@ -6230,6 +6237,15 @@
       nextButton.addEventListener("click", () => navigate(1, nextButton));
       inspectButton.addEventListener("click", () => openDetail(inspectButton));
       closeButton.addEventListener("click", closeDetail);
+
+      // Portfolio change: Home closes an open book, or goes back to the first book (About Me)
+      const goHome = (event) => {
+        event.preventDefault();
+        if (mode === "detail") closeDetail();
+        else if (mode === "hero") selectMarker(0, event.currentTarget);
+      };
+      document.querySelector("#home-link").addEventListener("click", goHome);
+      document.querySelector("#home-button").addEventListener("click", goHome);
       toggleBookButton.addEventListener("click", () => setReadingOpen(!readingOpen));
       previousPageButton.addEventListener("click", () => turnPage(-1));
       nextPageButton.addEventListener("click", () => turnPage(1));
