@@ -13,7 +13,8 @@ create table if not exists public.messages (
 -- Table-level permissions. Newer Supabase projects give website visitors no access to new
 -- tables by default. Visitors (anon) may only INSERT; the logged-in account may also read and
 -- delete. Row Level Security below then narrows reading and deleting to Shreya's account only.
-grant insert on public.messages to anon, authenticated;
+-- Only these three columns: id and created_at are always filled in by the database.
+grant insert (name, email, message) on public.messages to anon, authenticated;
 grant select, delete on public.messages to authenticated;
 
 -- Row Level Security: with it on, nobody can do anything unless a policy below allows it.
