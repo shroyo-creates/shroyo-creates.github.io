@@ -19,6 +19,24 @@ Live at https://shroyo-creates.github.io
   (`title`, `note`, `deck`, `metaLabels`, `link`, ...). Keep exactly 7 books; the cover artwork has 7 slots.
 - **Contact links:** edit `CONTACT_LINKS` in the small `<script>` just above it. Empty links are hidden.
 
+## Inquiry box and private inbox
+
+Visitors can send a message from the CONTACT card. Messages are stored in a free
+[Supabase](https://supabase.com) database, and only I can read them at `/inbox.html`.
+
+- `assets/inquiry/supabase-setup.sql`: creates the `messages` table and its Row Level Security
+  rules (anyone may send, only my account may read or delete).
+- `assets/inquiry/config.js`: the Supabase project URL and **publishable** key. Until both are
+  filled in, the form stays hidden and the inbox says it isn't connected.
+
+One-time setup:
+1. Create a free project on supabase.com.
+2. SQL Editor → paste `supabase-setup.sql` → Run.
+3. Authentication → Users → Add user → my email and a strong password (auto-confirm).
+4. Authentication → Sign In / Providers → turn off "Allow new users to sign up".
+5. Project Settings → API Keys: copy the project URL and the publishable key into `config.js`.
+   Never use the secret / service_role key on the website.
+
 ## Running it locally
 
 Open the folder in VS Code and use **Live Server** (the contact button won't load from `file://`).

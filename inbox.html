@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Inbox — Shreya Pandey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #171a24;
+      --paper-deep: #10131b;
+      --ink: #f4eee6;
+      --ink-soft: #b9b4ae;
+      --accent: #c87046;
+      --line: rgba(255, 255, 255, 0.12);
+      --serif: "Iowan Old Style", Baskerville, Georgia, serif;
+      --sans: Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: var(--paper);
+      color: var(--ink);
+      font: 400 15px/1.55 var(--sans);
+    }
+    .page { width: min(760px, 100% - 32px); margin: 0 auto; padding: 48px 0 80px; }
+
+    header { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+    .kicker { font: 500 11px/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-soft); }
+    h1 { margin-top: 10px; font: 400 clamp(40px, 8vw, 60px)/1 var(--serif); letter-spacing: -0.055em; }
+    .back { color: var(--ink-soft); font-size: 13px; text-decoration: none; border-bottom: 1px solid var(--line); }
+    .back:hover { color: var(--ink); }
+
+    .panel {
+      margin-top: 32px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--paper-deep);
+    }
+    .panel[hidden] { display: none; }
+
+    form { display: grid; gap: 14px; max-width: 360px; }
+    label { display: grid; gap: 6px; }
+    label span { font: 500 10px/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-soft); }
+    input {
+      padding: 11px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      font: inherit;
+    }
+    input:focus-visible { outline: none; border-color: var(--accent); }
+
+    .button {
+      justify-self: start;
+      padding: 10px 18px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font: 500 12px/1 var(--sans);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .button--ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+    .button:disabled { opacity: 0.5; cursor: wait; }
+
+    .status { min-height: 1.3em; color: var(--ink-soft); font-size: 13px; }
+    .status[data-tone="error"] { color: #ff9d8a; }
+
+    .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .toolbar__actions { display: flex; gap: 10px; }
+    .count { font: 400 26px/1 var(--serif); }
+
+    .messages { margin-top: 24px; list-style: none; display: grid; gap: 14px; }
+    .message { padding: 20px; border: 1px solid var(--line); border-radius: 14px; }
+    .message__top { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .message__name { font: 400 22px/1.2 var(--serif); }
+    .message__email { color: var(--ink-soft); font-size: 13px; word-break: break-all; }
+    .message__date { color: var(--ink-soft); font-size: 12px; white-space: nowrap; }
+    .message__body { margin-top: 12px; white-space: pre-wrap; word-break: break-word; }
+    .message__actions { margin-top: 16px; display: flex; gap: 10px; }
+    .empty { margin-top: 24px; color: var(--ink-soft); }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <div>
+        <p class="kicker">Private</p>
+        <h1>Inbox</h1>
+      </div>
+      <a class="back" href="./">← Back to the shelf</a>
+    </header>
+
+    <!-- 1. Shown when Supabase isn't set up yet -->
+    <section class="panel" id="not-configured" hidden>
+      <p>The inbox isn't connected yet. Fill in <code>assets/inquiry/config.js</code> with your Supabase project URL and publishable key.</p>
+    </section>
+
+    <!-- 2. Login -->
+    <section class="panel" id="login-panel" hidden>
+      <form id="login-form">
+        <label><span>Email</span><input name="email" type="email" autocomplete="username" required></label>
+        <label><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button" type="submit">Log in</button>
+        <p class="status" id="login-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <!-- 3. Messages -->
+    <section class="panel" id="inbox-panel" hidden>
+      <div class="toolbar">
+        <p class="count" id="count"></p>
+        <div class="toolbar__actions">
+          <button class="button button--ghost" id="refresh" type="button">Refresh</button>
+          <button class="button button--ghost" id="logout" type="button">Log out</button>
+        </div>
+      </div>
+      <p class="status" id="inbox-status" role="status" aria-live="polite"></p>
+      <ul class="messages" id="messages"></ul>
+    </section>
+  </main>
+
+  <script src="assets/inquiry/config.js"></script>
+  <script>
+    (() => {
+      const config = window.INQUIRY_CONFIG || {};
+      const SESSION_KEY = "inbox-session";   // sessionStorage: forgotten when the tab closes
+
+      const notConfigured = document.querySelector("#not-configured");
+      const loginPanel = document.querySelector("#login-panel");
+      const loginForm = document.querySelector("#login-form");
+      const loginStatus = document.querySelector("#login-status");
+      const inboxPanel = document.querySelector("#inbox-panel");
+      const inboxStatus = document.querySelector("#inbox-status");
+      const list = document.querySelector("#messages");
+      const count = document.querySelector("#count");
+
+      function setStatus(element, text, tone) {
+        element.textContent = text;
+        element.dataset.tone = tone || "";
+      }
+
+      function getSession() {
+        try {
+          const session = JSON.parse(sessionStorage.getItem(SESSION_KEY));
+          if (session && session.accessToken && session.expiresAt > Date.now()) return session;
+        } catch (error) { /* storage blocked or empty */ }
+        return null;
+      }
+      function saveSession(session) {
+        try { sessionStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (error) { /* ignore */ }
+      }
+      function clearSession() {
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (error) { /* ignore */ }
+      }
+
+      function show(panel) {
+        for (const element of [notConfigured, loginPanel, inboxPanel]) element.hidden = element !== panel;
+      }
+
+      // ---------- log in with Supabase Auth (email + password) ----------
+      loginForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const data = new FormData(loginForm);
+        const button = loginForm.querySelector("button");
+        button.disabled = true;
+        setStatus(loginStatus, "Logging in…");
+        try {
+          const response = await fetch(`${config.supabaseUrl}/auth/v1/token?grant_type=password`, {
+            method: "POST",
+            headers: { apikey: config.supabaseKey, "Content-Type": "application/json" },
+            body: JSON.stringify({ email: data.get("email"), password: data.get("password") }),
+          });
+          if (!response.ok) throw new Error("login failed");
+          const result = await response.json();
+          saveSession({
+            accessToken: result.access_token,
+            expiresAt: Date.now() + (result.expires_in || 3600) * 1000 - 60000,
+          });
+          loginForm.reset();
+          setStatus(loginStatus, "");
+          loadMessages();
+        } catch (error) {
+          setStatus(loginStatus, "Wrong email or password.", "error");
+        } finally {
+          button.disabled = false;
+        }
+      });
+
+      // ---------- read messages (the database only allows Shreya's account) ----------
+      async function api(path, options = {}) {
+        const session = getSession();
+        if (!session) throw new Error("signed-out");
+        const response = await fetch(`${config.supabaseUrl}/rest/v1/${path}`, {
+          ...options,
+          headers: {
+            apikey: config.supabaseKey,
+            Authorization: `Bearer ${session.accessToken}`,
+            ...(options.headers || {}),
+          },
+        });
+        if (response.status === 401) throw new Error("signed-out");
+        if (!response.ok) throw new Error(`Server answered ${response.status}`);
+        return response;
+      }
+
+      async function loadMessages() {
+        show(inboxPanel);
+        setStatus(inboxStatus, "Loading…");
+        try {
+          const response = await api("messages?select=id,created_at,name,email,message&order=created_at.desc");
+          const messages = await response.json();
+          render(messages);
+          setStatus(inboxStatus, "");
+        } catch (error) {
+          handleError(error);
+        }
+      }
+
+      function render(messages) {
+        list.replaceChildren();
+        count.textContent = messages.length === 1 ? "1 message" : `${messages.length} messages`;
+        if (!messages.length) {
+          const empty = document.createElement("li");
+          empty.className = "empty";
+          empty.textContent = "No messages yet.";
+          list.append(empty);
+          return;
+        }
+        for (const message of messages) list.append(renderMessage(message));
+      }
+
+      // Messages come from strangers, so they are only ever inserted as plain text (textContent),
+      // never as HTML. A message containing <script> or <img onerror=...> just shows as text.
+      function renderMessage(message) {
+        const item = document.createElement("li");
+        item.className = "message";
+
+        const top = document.createElement("div");
+        top.className = "message__top";
+        const who = document.createElement("div");
+        const name = document.createElement("p");
+        name.className = "message__name";
+        name.textContent = message.name;
+        const email = document.createElement("p");
+        email.className = "message__email";
+        email.textContent = message.email;
+        who.append(name, email);
+        const date = document.createElement("p");
+        date.className = "message__date";
+        date.textContent = new Date(message.created_at).toLocaleString();
+        top.append(who, date);
+
+        const body = document.createElement("p");
+        body.className = "message__body";
+        body.textContent = message.message;
+
+        const actions = document.createElement("div");
+        actions.className = "message__actions";
+        const reply = document.createElement("a");
+        reply.className = "button";
+        reply.href = `mailto:${encodeURIComponent(message.email)}?subject=${encodeURIComponent("Re: your message on my portfolio")}`;
+        reply.textContent = "Reply";
+        const remove = document.createElement("button");
+        remove.className = "button button--ghost";
+        remove.type = "button";
+        remove.textContent = "Delete";
+        remove.addEventListener("click", () => deleteMessage(message, remove));
+        actions.append(reply, remove);
+
+        item.append(top, body, actions);
+        return item;
+      }
+
+      async function deleteMessage(message, button) {
+        if (!confirm(`Delete the message from ${message.name}?`)) return;
+        button.disabled = true;
+        try {
+          await api(`messages?id=eq.${encodeURIComponent(message.id)}`, { method: "DELETE" });
+          loadMessages();
+        } catch (error) {
+          button.disabled = false;
+          handleError(error);
+        }
+      }
+
+      function handleError(error) {
+        if (error.message === "signed-out") {
+          clearSession();
+          show(loginPanel);
+          setStatus(loginStatus, "Please log in again.", "error");
+        } else {
+          console.error(error);
+          setStatus(inboxStatus, "Couldn't load messages. Try Refresh.", "error");
+        }
+      }
+
+      document.querySelector("#refresh").addEventListener("click", loadMessages);
+      document.querySelector("#logout").addEventListener("click", () => {
+        clearSession();
+        list.replaceChildren();
+        show(loginPanel);
+      });
+
+      // ---------- start ----------
+      if (!config.supabaseUrl || !config.supabaseKey) show(notConfigured);
+      else if (getSession()) loadMessages();
+      else show(loginPanel);
+    })();
+  </script>
+</body>
+</html>

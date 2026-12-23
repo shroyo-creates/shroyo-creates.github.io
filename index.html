@@ -1628,16 +1628,18 @@
     }
     .contact-card[hidden] { display: none; }
     .contact-card__close {
-      position: absolute;
-      top: 14px;
-      right: 14px;
+      position: sticky;            /* stays visible while the card scrolls */
+      top: 0;
+      float: right;
+      margin: -12px -12px 0 8px;
+      z-index: 1;
       width: 32px;
       height: 32px;
       display: grid;
       place-items: center;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 50%;
-      background: transparent;
+      background: color-mix(in srgb, var(--paper-deep) 92%, transparent);
       color: var(--ink);
       cursor: pointer;
     }
@@ -1649,8 +1651,8 @@
       color: var(--ink-soft);
     }
     .contact-card__title {
-      margin-top: 12px;
-      font: 400 38px/1 "Iowan Old Style", Baskerville, Georgia, serif;
+      margin-top: 10px;
+      font: 400 34px/1 "Iowan Old Style", Baskerville, Georgia, serif;
       letter-spacing: -0.03em;
     }
     .contact-card__text {
@@ -1658,7 +1660,8 @@
       font: 400 14px/1.55 Inter, "Helvetica Neue", Arial, sans-serif;
       color: var(--ink-soft);
     }
-    .contact-card__links { margin-top: 18px; list-style: none; display: grid; gap: 8px; padding: 0; }
+    .contact-card { max-height: calc(100vh - 120px); overflow-y: auto; overscroll-behavior: contain; }
+    .contact-card__links { margin-top: 18px; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(88px, 1fr)); gap: 8px; padding: 0; }
     .contact-card__links a {
       display: flex;
       justify-content: space-between;
@@ -1673,6 +1676,46 @@
     }
     .contact-card__links a:hover,
     .contact-card__links a:focus-visible { border-color: var(--accent); color: var(--accent); }
+    .inquiry { margin-top: 18px; padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.12); display: grid; gap: 10px; }
+    .inquiry[hidden] { display: none; }
+    .inquiry__field { display: grid; gap: 6px; }
+    .inquiry__field span {
+      font: 500 10px/1 Inter, "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+    .inquiry__field input,
+    .inquiry__field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--ink);
+      font: 400 14px/1.45 Inter, "Helvetica Neue", Arial, sans-serif;
+      resize: vertical;
+    }
+    .inquiry__field input:focus-visible,
+    .inquiry__field textarea:focus-visible { outline: none; border-color: var(--accent); }
+    .inquiry__trap { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+    .inquiry__send {
+      justify-self: start;
+      padding: 11px 20px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font: 500 12px/1 Inter, "Helvetica Neue", Arial, sans-serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .inquiry__send:disabled { opacity: 0.5; cursor: wait; }
+    .inquiry__status { min-height: 1.2em; font: 400 13px/1.4 Inter, "Helvetica Neue", Arial, sans-serif; color: var(--ink-soft); }
+    .inquiry__status[data-tone="error"] { color: #ff9d8a; }
+    .inquiry__status[data-tone="ok"] { color: #9fe0b0; }
     .detail-link {
       display: inline-block;
       margin-top: 16px;
@@ -1817,6 +1860,28 @@
       <h2 class="contact-card__title" id="contact-card-title">Let's talk.</h2>
       <p class="contact-card__text">I'm looking for internships in security and software engineering.</p>
       <ul class="contact-card__links" id="contact-card-links"></ul>
+
+      <form class="inquiry" id="inquiry-form" novalidate hidden>
+        <p class="contact-card__kicker inquiry__heading">Or send me a message</p>
+        <label class="inquiry__field">
+          <span>Name</span>
+          <input name="name" type="text" autocomplete="name" maxlength="100" required>
+        </label>
+        <label class="inquiry__field">
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="email" maxlength="200" required>
+        </label>
+        <label class="inquiry__field">
+          <span>Message</span>
+          <textarea name="message" rows="3" maxlength="5000" required></textarea>
+        </label>
+        <!-- Spam trap: hidden from people, but bots fill in every field -->
+        <label class="inquiry__trap" aria-hidden="true">
+          Website <input name="website" type="text" tabindex="-1" autocomplete="off">
+        </label>
+        <button class="inquiry__send" type="submit">Send message</button>
+        <p class="inquiry__status" id="inquiry-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
 
     <div class="sr-only" id="live-region" aria-live="polite"></div>
@@ -1854,6 +1919,7 @@
     </div>
   </main>
 
+  <script src="assets/inquiry/config.js"></script>
   <script>
     // ===== Portfolio additions: contact card =====
     // Fill in email or LinkedIn here and they appear on the card; empty entries are hidden.
@@ -1902,6 +1968,71 @@
       closeButton.addEventListener("click", () => setOpen(false));
       document.addEventListener("keydown", (event) => {
         if (event.key === "Escape" && !card.hidden) setOpen(false);
+      });
+
+      // The shelf listens for arrow keys and the mouse wheel on the whole page.
+      // Stop those events at the card so typing or scrolling here never moves the shelf.
+      card.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setOpen(false);
+          contactFrame.focus();
+        }
+        event.stopPropagation();
+      });
+      card.addEventListener("wheel", (event) => event.stopPropagation());
+
+      // ----- Inquiry form: messages are stored in Supabase -----
+      const form = document.querySelector("#inquiry-form");
+      const status = document.querySelector("#inquiry-status");
+      const sendButton = form.querySelector(".inquiry__send");
+      const config = window.INQUIRY_CONFIG || {};
+      const configured = Boolean(config.supabaseUrl && config.supabaseKey);
+      form.hidden = !configured;   // stays hidden until Supabase is set up in config.js
+
+      function showStatus(text, tone) {
+        status.textContent = text;
+        status.dataset.tone = tone || "";
+      }
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const data = new FormData(form);
+        const name = String(data.get("name") || "").trim();
+        const email = String(data.get("email") || "").trim();
+        const message = String(data.get("message") || "").trim();
+
+        if (data.get("website")) {          // only a bot fills the hidden field
+          form.reset();
+          showStatus("Thanks! Your message was sent.", "ok");
+          return;
+        }
+        if (!name || !message || !form.elements.email.checkValidity() || !email) {
+          showStatus("Please fill in your name, a valid email and a message.", "error");
+          return;
+        }
+
+        sendButton.disabled = true;
+        showStatus("Sending…");
+        try {
+          const response = await fetch(`${config.supabaseUrl}/rest/v1/messages`, {
+            method: "POST",
+            headers: {
+              apikey: config.supabaseKey,
+              "Content-Type": "application/json",
+              Prefer: "return=minimal",
+            },
+            body: JSON.stringify({ name, email, message }),
+          });
+          if (!response.ok) throw new Error(`Server answered ${response.status}`);
+          form.reset();
+          showStatus("Thanks! Your message was sent. I'll reply by email.", "ok");
+          // A short pause before another message can be sent, to slow down spam
+          setTimeout(() => { sendButton.disabled = false; }, 30000);
+        } catch (error) {
+          console.error(error);
+          showStatus("Sorry, that didn't send. Please try again, or email me instead.", "error");
+          sendButton.disabled = false;
+        }
       });
       document.addEventListener("pointerdown", (event) => {
         if (!card.hidden && !card.contains(event.target)) setOpen(false);
